@@ -1,0 +1,25 @@
+# Build artifacts
+build/
+build-*/
+cmake-build-*/
+out/
+
+# Sanitizer / coverage output
+*.profraw
+*.profdata
+coverage.info
+htmlcov/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.cache/
+
+# CMake
+CMakeUserPresets.json
+
+# OS cruft
+.DS_Store
+Thumbs.db
