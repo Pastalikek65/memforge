@@ -92,7 +92,7 @@ TEST(ElfResolver, ResolvedOffsetsMatchDladdr) {
     auto injector = memforge::Injector::open(static_cast<u64>(target->child));
     ASSERT_TRUE(injector.hasValue()) << injector.error().what();
 
-    for (const char* symbol : {"memcpy", "dlopen", "getpid"}) {
+    for (const char* symbol : {"malloc", "dlopen", "getpid"}) {
         const auto remote = (*injector).resolveLibcSymbol(symbol);
         ASSERT_TRUE(remote.hasValue()) << symbol << ": " << remote.error().what();
 

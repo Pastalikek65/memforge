@@ -64,7 +64,11 @@ add_library(memforge STATIC
 
 target_include_directories(memforge PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
     $<INSTALL_INTERFACE:include>)
+
+configure_file(include/memforge/version.hpp.in
+    ${CMAKE_CURRENT_BINARY_DIR}/include/memforge/version.hpp @ONLY)
 
 target_compile_definitions(memforge PUBLIC
     MEMFORGE_VERSION_MAJOR=${PROJECT_VERSION_MAJOR}
@@ -106,6 +110,8 @@ install(TARGETS memforge
     EXPORT memforgeTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
 install(DIRECTORY include/memforge DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/include/memforge/version.hpp
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/memforge)
 install(EXPORT memforgeTargets
     NAMESPACE memforge::
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/memforge)

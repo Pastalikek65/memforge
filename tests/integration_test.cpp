@@ -43,14 +43,10 @@ struct IdleChild {
                                        ::getpid(), ::getppid());
             (void)::write(fds[1], msg, static_cast<std::size_t>(len));
             ::close(fds[1]);
-            const int devnull = ::open("/dev/null", O_RDWR);
-            if (devnull >= 0) {
-                ::dup2(devnull, STDOUT_FILENO);
-                ::dup2(devnull, STDERR_FILENO);
-                ::close(devnull);
-            }
-            ::execl("/bin/dd", "dd", "if=/dev/zero", "of=/dev/null", "bs=4096", static_cast<char*>(nullptr));
-            ::_exit(127);
+            // Keep the fork image (incl. the parent's MAP_SHARED|MAP_ANONYMOUS
+            // marker mapping): execing would drop it and the injected payload
+            // would fault on the marker address.
+            for (;;) ::pause();
         }
         ::close(fds[1]);
         char msg[64] = {0};

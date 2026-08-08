@@ -1,0 +1,22 @@
+#pragma once
+
+// Version information for memforge.
+//
+// This header is generated at configure time by CMake from
+// version.hpp.in; the values mirror project(VERSION ...) in CMakeLists.txt.
+
+#define MEMFORGE_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
+#define MEMFORGE_VERSION_MINOR @PROJECT_VERSION_MINOR@
+#define MEMFORGE_VERSION_PATCH @PROJECT_VERSION_PATCH@
+#define MEMFORGE_VERSION_STRING "@PROJECT_VERSION@"
+
+namespace memforge {
+
+struct Version {
+    static constexpr int major = MEMFORGE_VERSION_MAJOR;
+    static constexpr int minor = MEMFORGE_VERSION_MINOR;
+    static constexpr int patch = MEMFORGE_VERSION_PATCH;
+    static constexpr const char* string = MEMFORGE_VERSION_STRING;
+};
+
+}  // namespace memforge
