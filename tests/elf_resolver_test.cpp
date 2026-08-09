@@ -18,6 +18,13 @@
 
 #include "memforge/injector.hpp"
 
+// The tests in this translation unit are ptrace-based integration tests:
+// they fork a live child and resolve symbols in its remote address space,
+// which is meaningless (and far too slow) under a sanitizer build. Gate
+// them behind the same flag as integration_test.cpp rather than treat
+// sanitizer runs as a second, slower copy of the same suite.
+#if defined(MEMFORGE_INTEGRATION_TESTS)
+
 namespace memforge::test {
 
 namespace {
@@ -135,6 +142,7 @@ TEST(ElfResolver, UnknownSymbolReturnsError) {
 }
 
 }  // namespace memforge::test
+
 TEST(ElfResolver, DebugForkProbe) {
     pid_t c = fork();
     ASSERT_GE(c, 0);
@@ -149,3 +157,5 @@ TEST(ElfResolver, DebugForkProbe) {
     kill(c, SIGKILL);
     waitpid(c, nullptr, 0);
 }
+
+#endif  // MEMFORGE_INTEGRATION_TESTS
