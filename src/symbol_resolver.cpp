@@ -18,7 +18,10 @@ Result<u64> SymbolResolver::resolveInModule(const std::string& moduleSubstring,
     for (const auto& region : maps.value()) {
         if (!region.isExecutable() || !region.prot.read) continue;
         if (region.mapping.find(moduleSubstring) != std::string::npos) {
-            base = region.start;   // first executable mapping of the module
+            // The first mapping of an ELF module is usually a non-executable
+            // read-only segment at fileOffset 0, so the load base must be
+            // derived from the VMA file offset rather than taken naively.
+            base = region.start - region.fileOffset;
             break;
         }
     }
@@ -47,7 +50,7 @@ Result<u64> SymbolResolver::resolveLibc(const std::string& symbol) {
             if (!region.prot.read || !region.prot.exec) continue;
             if (region.mapping.find("libc.so") != std::string::npos ||
                 region.mapping.find("libc-") != std::string::npos) {
-                base = region.start;
+                base = region.start - region.fileOffset;
                 break;
             }
         }
