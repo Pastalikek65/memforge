@@ -30,11 +30,13 @@ function(setup_project_warnings target visibility)
         -Wdeprecated
         -Wctor-dtor-privacy
         -Wzero-as-null-pointer-constant
-        -Wuseless-cast
         -Wmissing-field-initializers
         -Wuninitialized
-        -Wstrict-aliasing=3
         -Werror)
+
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        list(APPEND common_flags -Wuseless-cast -Wstrict-aliasing=3)
+    endif()
 
     if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
         list(APPEND common_flags -Wheader-hygiene)

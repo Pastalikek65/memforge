@@ -41,7 +41,11 @@ struct IdleChild {
             char msg[64] = {0};
             const int len = ::snprintf(msg, sizeof msg, "pid=%d ppid=%d",
                                        ::getpid(), ::getppid());
-            (void)::write(fds[1], msg, static_cast<std::size_t>(len));
+            const ssize_t nw = ::write(fds[1], msg, static_cast<std::size_t>(len));
+            if (nw < 0) {
+                ::close(fds[1]);
+                ::_exit(1);
+            }
             ::close(fds[1]);
             // Keep the fork image (incl. the parent's MAP_SHARED|MAP_ANONYMOUS
             // marker mapping): execing would drop it and the injected payload
