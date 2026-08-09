@@ -22,9 +22,9 @@ struct Protection {
     bool shared : 1 = false;   // MAP_SHARED / private mapping marker
 
     constexpr u8 raw() const noexcept {
-        return (static_cast<u8>(read) << 2U) |
-               (static_cast<u8>(write) << 1U) |
-               (static_cast<u8>(exec) << 0U);
+        return static_cast<u8>((static_cast<u8>(read) << 2U) |
+                               (static_cast<u8>(write) << 1U) |
+                               (static_cast<u8>(exec) << 0U));
     }
 
     constexpr bool operator==(const Protection&) const noexcept = default;
